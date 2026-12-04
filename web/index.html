@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#2E6F40" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>Desi Protein Kitchen | देसी प्रोटीन किचन</title>
+<style>
+  :root {
+    --bg: #FAF6F0;
+    --card: #FFFFFF;
+    --primary: #2E6F40;
+    --primary-dark: #1F512D;
+    --primary-light: #E8F3EC;
+    --accent: #E07A2E;
+    --accent-light: #FDF1E6;
+    --text: #1F2421;
+    --muted: #5C6660;
+    --border: #E4DDD3;
+    --warn-bg: #FFF8E6;
+    --warn-border: #F5C249;
+    --warn-text: #7A4F01;
+    --veg: #1E824C;
+    --egg: #D9821E;
+    --nonveg: #C0392B;
+    --radius: 16px;
+    --shadow: 0 3px 12px rgba(31, 36, 33, 0.06);
+    --base-size: 16px;
+  }
+
+  body.large-text {
+    --base-size: 18.5px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+    font-size: var(--base-size);
+    line-height: 1.5;
+    padding-bottom: 92px;
+  }
+
+  /* Header */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .app-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .app-sub {
+    font-size: 0.78rem;
+    opacity: 0.9;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .save-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255,255,255,0.18);
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .controls-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .lang-toggle {
+    display: flex;
+    background: rgba(0,0,0,0.22);
+    border-radius: 99px;
+    padding: 3px;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: #fff;
+    padding: 6px 11px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .lang-btn.active {
+    background: #fff;
+    color: var(--primary-dark);
+  }
+
+  .font-btn {
+    border: 1.5px solid rgba(255,255,255,0.65);
+    background: transparent;
+    color: #fff;
+    border-radius: 10px;
+    padding: 5px 8px;
+    font-weight: 800;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  .font-btn.active {
+    background: #fff;
+    color: var(--primary-dark);
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 14px 14px 24px;
+  }
+
+  /* Tracker Card */
+  .tracker-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+
+  .tracker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .date-badge {
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: var(--primary-dark);
+  }
+
+  .tracker-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mini-btn.share {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-color: #B9DEC4;
+  }
+
+  .macro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .macro-box {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+  }
+
+  .macro-box.goal-hit {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+
+  .macro-box.over-limit {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+  }
+
+  .macro-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .macro-val {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--text);
+    margin: 2px 0;
+  }
+
+  .progress-track {
+    height: 7px;
+    background: #E2DBD0;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 99px;
+    transition: width 0.25s ease;
+  }
+
+  .progress-fill.cal {
+    background: var(--accent);
+  }
+
+  .counters-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .counter-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 10px;
+  }
+
+  .counter-pill.warn {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+  }
+
+  .counter-info {
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .counter-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+    display: block;
+  }
+
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .step-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .step-btn.minus {
+    background: #DDD5C9;
+    color: var(--text);
+  }
+
+  .oil-warning-banner {
+    display: none;
+    margin-top: 10px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-text);
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.83rem;
+    font-weight: 700;
+  }
+
+  .oil-warning-banner.show {
+    display: block;
+  }
+
+  /* Selected Plate Summary */
+  .plate-summary {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .plate-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .plate-chip {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Meal Tabs & Filters */
+  .slot-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .slot-tab {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 4px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 0.82rem;
+    color: var(--text);
+    transition: 0.15s;
+  }
+
+  .slot-tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .slot-tab small {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+
+  .filter-chip {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .filter-chip.active {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+
+  .slot-banner {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 9px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #6B360B;
+  }
+
+  /* Meal Cards */
+  .meal-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: 0.15s;
+  }
+
+  .meal-card.selected {
+    border-color: var(--primary);
+    background: #F4FBF6;
+  }
+
+  .meal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .diet-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+  }
+
+  .badge-veg { background: #E6F6EC; color: var(--veg); }
+  .badge-egg { background: #FEF2E4; color: var(--egg); }
+  .badge-nonveg { background: #FDEDEC; color: var(--nonveg); }
+  .badge-quick { background: #EEF2FF; color: #3B49DF; margin-left: 4px; }
+
+  .meal-title {
+    font-size: 1.04rem;
+    font-weight: 800;
+    margin: 0 0 5px;
+    color: var(--text);
+  }
+
+  .meal-desc {
+    font-size: 0.9rem;
+    color: #363E39;
+    margin: 0 0 10px;
+  }
+
+  .macro-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .m-pill {
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .m-pill.prot {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-color: #B9DEC4;
+  }
+
+  .meal-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-select {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary-dark);
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+
+  .meal-card.selected .btn-select {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-info {
+    padding: 10px 13px;
+    border-radius: 11px;
+    border: 1.5px solid var(--accent);
+    background: var(--accent-light);
+    color: #8A430B;
+    font-weight: 800;
+    font-size: 0.86rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Rules, Portions, FAQ, History Sections */
+  .section-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 15px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .section-card h3 {
+    margin: 0 0 6px;
+    font-size: 1.02rem;
+    color: var(--primary-dark);
+  }
+
+  .section-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #363E39;
+  }
+
+  .warn-callout {
+    margin-top: 8px;
+    background: var(--warn-bg);
+    border-left: 3.5px solid var(--warn-border);
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    color: var(--warn-text);
+    font-weight: 600;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    background: #fff;
+  }
+
+  .faq-item {
+    background: var(--card);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .faq-q {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 14px;
+    font-weight: 800;
+    font-size: 0.94rem;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .faq-a {
+    display: none;
+    padding: 0 14px 14px;
+    font-size: 0.9rem;
+    color: #363E39;
+    border-top: 1px solid var(--bg);
+  }
+
+  .faq-item.open .faq-a {
+    display: block;
+  }
+
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--bg);
+    cursor: pointer;
+    font-size: 0.92rem;
+  }
+
+  .check-row:last-child { border-bottom: none; }
+
+  .check-row input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--primary);
+  }
+
+  .check-row.done span {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px 4px 10px;
+    z-index: 60;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+  }
+
+  .nav-btn {
+    border: none;
+    background: none;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 4px 2px;
+  }
+
+  .nav-btn .ico {
+    font-size: 1.25rem;
+  }
+
+  .nav-btn.active {
+    color: var(--primary);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 100;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-sheet {
+    background: #fff;
+    width: 100%;
+    max-width: 680px;
+    border-radius: 22px 22px 0 0;
+    padding: 20px 18px 28px;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: slideUp 0.2s ease-out;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .modal-close {
+    border: none;
+    background: var(--bg);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .modal-box {
+    background: var(--primary-light);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+
+  .modal-box.warn {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-text);
+  }
+
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="top-row">
+    <div>
+      <h1 class="app-title" id="ui-app-title">Desi Protein Kitchen</h1>
+      <div class="app-sub">
+        <span id="ui-app-sub">Target: 100–115g Protein • Bone Health</span>
+        <span class="save-pill" id="save-status">✓ Saved</span>
+      </div>
+    </div>
+    <div class="controls-row">
+      <button class="font-btn" id="btn-font" onclick="toggleFontSize()" title="Text Size">A+</button>
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-hi" onclick="setLang('hi')">हिंदी</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- DAILY TRACKER CARD (Always visible at top of Meals & History) -->
+  <section class="tracker-card" id="tracker-card">
+    <div class="tracker-header">
+      <span class="date-badge" id="today-date-label">Today</span>
+      <div class="tracker-actions">
+        <button class="mini-btn share" onclick="shareProgress()" id="btn-share">📤 Share</button>
+        <button class="mini-btn" onclick="resetToday()" id="btn-reset">↺ Reset</button>
+      </div>
+    </div>
+
+    <div class="macro-grid">
+      <div class="macro-box" id="prot-box">
+        <div class="macro-label" id="lbl-prot">Protein Goal (100–115g)</div>
+        <div class="macro-val"><span id="val-prot">0</span>g <small style="font-size:0.75rem;font-weight:600">/ 105g</small></div>
+        <div class="progress-track"><div class="progress-fill" id="bar-prot" style="width:0%"></div></div>
+      </div>
+      <div class="macro-box" id="cal-box">
+        <div class="macro-label" id="lbl-cal">Calories (1300–1400)</div>
+        <div class="macro-val"><span id="val-cal">0</span> <small style="font-size:0.75rem;font-weight:600">kcal</small></div>
+        <div class="progress-track"><div class="progress-fill cal" id="bar-cal" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="counters-row">
+      <div class="counter-pill" id="oil-pill">
+        <div class="counter-info">
+          <span id="lbl-oil">🥄 Oil Today</span>
+          <span class="counter-sub" id="sub-oil"><strong id="val-oil">0</strong> / 4 tsp max</span>
+        </div>
+        <div class="stepper">
+          <button class="step-btn minus" onclick="changeCounter('oil', -0.5)">−</button>
+          <button class="step-btn" onclick="changeCounter('oil', 0.5)">+</button>
+        </div>
+      </div>
+      <div class="counter-pill">
+        <div class="counter-info">
+          <span id="lbl-water">💧 Water</span>
+          <span class="counter-sub" id="sub-water"><strong id="val-water">0</strong> / 8 glasses</span>
+        </div>
+        <div class="stepper">
+          <button class="step-btn minus" onclick="changeCounter('water', -1)">−</button>
+          <button class="step-btn" onclick="changeCounter('water', 1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="oil-warning-banner" id="oil-warn">
+      ⚠️ Caution: Daily oil limit is 3–4 teaspoons! Avoid adding extra oil or ghee today.
+    </div>
+
+    <div class="plate-summary" id="plate-summary">
+      <div id="lbl-plate">Today's Selected Plate (Tap a meal below to add):</div>
+      <div class="plate-chips" id="plate-chips"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 1: MEALS -->
+  <div class="view-section active" id="view-meals">
+    <div class="slot-tabs">
+      <button class="slot-tab active" data-slot="breakfast" onclick="selectSlot('breakfast')">
+        <span id="tab-bf">🌅 Breakfast</span>
+        <small id="sub-bf">Pick 1</small>
+      </button>
+      <button class="slot-tab" data-slot="lunch" onclick="selectSlot('lunch')">
+        <span id="tab-lu">🍲 Lunch</span>
+        <small id="sub-lu">Pick 1</small>
+      </button>
+      <button class="slot-tab" data-slot="snacks" onclick="selectSlot('snacks')">
+        <span id="tab-sn">☕ Snacks</span>
+        <small id="sub-sn">Pick 2</small>
+      </button>
+      <button class="slot-tab" data-slot="dinner" onclick="selectSlot('dinner')">
+        <span id="tab-di">🌙 Dinner</span>
+        <small id="sub-di">Pick 1</small>
+      </button>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter-chip active" data-filter="all" onclick="setFilter('all')" id="flt-all">All (10)</button>
+      <button class="filter-chip" data-filter="veg" onclick="setFilter('veg')" id="flt-veg">🟢 Pure Veg</button>
+      <button class="filter-chip" data-filter="egg" onclick="setFilter('egg')" id="flt-egg">🟡 Egg</button>
+      <button class="filter-chip" data-filter="nonveg" onclick="setFilter('nonveg')" id="flt-nonveg">🔴 Chicken/Fish</button>
+      <button class="filter-chip" data-filter="quick" onclick="setFilter('quick')" id="flt-quick">⚡ Quick / Leftover</button>
+    </div>
+
+    <div class="slot-banner" id="slot-banner"></div>
+    <div id="meals-list"></div>
+  </div>
+
+  <!-- VIEW 2: COOKING RULES & PORTIONS -->
+  <div class="view-section" id="view-rules">
+    <div id="rules-container"></div>
+  </div>
+
+  <!-- VIEW 3: Q&A -->
+  <div class="view-section" id="view-faq">
+    <input type="text" class="search-input" id="faq-search" oninput="renderFAQ()" placeholder="Search question (e.g., halim, soya, roti, chai)..." />
+    <div id="faq-container"></div>
+  </div>
+
+  <!-- VIEW 4: GROCERY CHECKLIST -->
+  <div class="view-section" id="view-grocery">
+    <div class="section-card">
+      <h3 id="groc-title">🛒 Weekly Kitchen Essentials</h3>
+      <p id="groc-sub" style="margin-bottom:10px;">Tap items as you stock your kitchen. Saved automatically on your phone.</p>
+      <div id="grocery-list"></div>
+    </div>
+  </div>
+
+  <!-- VIEW 5: SAVED HISTORY LOG -->
+  <div class="view-section" id="view-history">
+    <div class="section-card">
+      <h3 id="hist-title">📅 Saved Daily History</h3>
+      <p id="hist-sub" style="margin-bottom:12px;">Your daily protein, calorie, oil, and water log is automatically saved on your phone.</p>
+      <div id="history-list"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-view="meals" onclick="switchView('meals')">
+    <span class="ico">🍽️</span>
+    <span id="nav-meals">Meals</span>
+  </button>
+  <button class="nav-btn" data-view="rules" onclick="switchView('rules')">
+    <span class="ico">🚫</span>
+    <span id="nav-rules">Rules</span>
+  </button>
+  <button class="nav-btn" data-view="faq" onclick="switchView('faq')">
+    <span class="ico">❓</span>
+    <span id="nav-faq">Q&A</span>
+  </button>
+  <button class="nav-btn" data-view="grocery" onclick="switchView('grocery')">
+    <span class="ico">🛒</span>
+    <span id="nav-grocery">Kitchen</span>
+  </button>
+  <button class="nav-btn" data-view="history" onclick="switchView('history')">
+    <span class="ico">📅</span>
+    <span id="nav-history">History</span>
+  </button>
+</nav>
+
+<!-- INFO & CAUTION POPUP MODAL -->
+<div class="modal-backdrop" id="info-modal" onclick="closeModal(event)">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div>
+        <div id="modal-badge"></div>
+        <h2 id="modal-title" style="margin:4px 0 0;font-size:1.15rem;"></h2>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <p id="modal-desc" style="margin:0 0 12px;font-size:0.94rem;"></p>
+    <div class="modal-box" id="modal-tip"></div>
+    <div class="modal-box warn" id="modal-caution"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// 1. TRIPLE-LAYER PERSISTENT STORAGE (Native Android + localStorage + IndexedDB)
+// ============================================================
+const STORAGE_KEY = "desi_kitchen_state_v2";
+let memoryCache = null;
+let idbInstance = null;
+
+function openIDB() {
+  return new Promise((resolve) => {
+    if (!window.indexedDB) return resolve(null);
+    const req = indexedDB.open("DesiKitchenDB", 1);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains("kv")) db.createObjectStore("kv");
+    };
+    req.onsuccess = (e) => {
+      idbInstance = e.target.result;
+      resolve(idbInstance);
+    };
+    req.onerror = () => resolve(null);
+  });
+}
+
+function saveToIDB(val) {
+  if (!idbInstance) return;
+  try {
+    const tx = idbInstance.transaction("kv", "readwrite");
+    tx.objectStore("kv").put(val, STORAGE_KEY);
+  } catch (e) {}
+}
+
+function loadFromIDB() {
+  return new Promise((resolve) => {
+    if (!idbInstance) return resolve(null);
+    try {
+      const tx = idbInstance.transaction("kv", "readonly");
+      const req = tx.objectStore("kv").get(STORAGE_KEY);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => resolve(null);
+    } catch (e) {
+      resolve(null);
+    }
+  });
+}
+
+function persistState(stateObj) {
+  memoryCache = stateObj;
+  const serialized = JSON.stringify(stateObj);
+  // Layer 1: Native Android SharedPreferences synchronous disk commit
+  if (window.AndroidNativeStorage && typeof window.AndroidNativeStorage.saveItem === "function") {
+    try { window.AndroidNativeStorage.saveItem(STORAGE_KEY, serialized); } catch (e) {}
+  }
+  // Layer 2: localStorage
+  try { localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+  // Layer 3: IndexedDB
+  saveToIDB(serialized);
+  flashSavedIndicator();
+}
+
+window.forceFlushState = function() {
+  if (memoryCache) persistState(memoryCache);
+};
+
+async function loadPersistedState() {
+  let raw = null;
+  // Layer 1: Native Android SharedPreferences
+  if (window.AndroidNativeStorage && typeof window.AndroidNativeStorage.getItem === "function") {
+    try { raw = window.AndroidNativeStorage.getItem(STORAGE_KEY); } catch (e) {}
+  }
+  // Layer 2: localStorage
+  if (!raw) {
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+  }
+  // Layer 3: IndexedDB
+  if (!raw) {
+    await openIDB();
+    raw = await loadFromIDB();
+  } else {
+    openIDB();
+  }
+  if (raw) {
+    try { return JSON.parse(raw); } catch (e) {}
+  }
+  return null;
+}
+
+function flashSavedIndicator() {
+  const pill = document.getElementById("save-status");
+  if (!pill) return;
+  pill.textContent = appState.lang === "hi" ? "✓ सेव हो गया" : "✓ Saved";
+}
+
+// ============================================================
+// 2. COMPLETE BILINGUAL DIET DATA (ALL 40 MEALS + TIPS + CAUTIONS)
+// ============================================================
+const MEALS = [
+  // BREAKFAST (10)
+  {
+    id: "bf1", slot: "breakfast", type: "egg", quick: false,
+    kcal: 310, p: 23, f: 15, c: 20,
+    en: {
+      name: "Desi Egg Bhurji + 1 Roti",
+      desc: "2 whole eggs + 2 egg whites scrambled with onions, tomatoes, green chillies & palak. Served with 1 high-protein roti.",
+      tip: "Discard 2 yolks to keep calories low while keeping 23g pure protein. Add finely chopped palak for extra calcium and iron.",
+      caution: "Cook in at most 1 tsp oil on a non-stick or well-seasoned tawa. Strictly stick to 1 roti."
+    },
+    hi: {
+      name: "देसी एग भुर्जी + 1 रोटी",
+      desc: "2 पूरे अंडे + 2 अंडे की सफेदी प्याज़, टमाटर, हरी मिर्च और पालक के साथ पकाएं। साथ में 1 हाई-प्रोटीन रोटी।",
+      tip: "कैलोरी कम रखने के लिए 2 अंडों की जर्दी (पीला भाग) हटा दें। पालक डालने से कैल्शियम और आयरन बढ़ता है।",
+      caution: "अधिकतम 1 छोटे चम्मच तेल में बनाएं और केवल 1 ही रोटी लें।"
+    }
+  },
+  {
+    id: "bf2", slot: "breakfast", type: "veg", quick: false,
+    kcal: 290, p: 23, f: 3, c: 40,
+    en: {
+      name: "Masala Soya Poha",
+      desc: "40g Nutrela soya chunks (boiled & squeezed) cooked with 30g poha, onions, rai, haldi & curry leaves.",
+      tip: "Boil soya chunks in salted water for 5 mins, then squeeze out water completely so they absorb masala well.",
+      caution: "Keep poha dry weight to 30g (1 small katori) so soya remains the main ingredient."
+    },
+    hi: {
+      name: "मसाला सोया पोहा",
+      desc: "40 ग्राम न्यूट्रेला सोया चंक्स (उबले और निचोड़े हुए) को 30 ग्राम पोहा, प्याज़, राई, हल्दी और करी पत्ता के साथ पकाएं।",
+      tip: "सोया चंक्स को नमक वाले पानी में 5 मिनट उबालकर अच्छी तरह निचोड़ लें ताकि मसाला अंदर तक जाए।",
+      caution: "पोहा केवल 30 ग्राम (1 छोटी कटोरी) ही लें ताकि सोया मुख्य हिस्सा रहे।"
+    }
+  },
+  {
+    id: "bf3", slot: "breakfast", type: "egg", quick: true,
+    kcal: 280, p: 22, f: 14, c: 15,
+    en: {
+      name: "Boiled Eggs & Halim Milk",
+      desc: "3 hard-boiled eggs (sprinkled with chaat masala & black pepper) + 1 glass warm milk (250ml) with 1 tsp Halim seeds.",
+      tip: "Zero cooking oil needed! Soak 1 tsp Halim (Aliv/Halo) seeds in warm milk for 10–15 mins until they swell into a soft gel.",
+      caution: "Do not exceed 1–2 tsp Halim seeds per day. Always take Halim with milk or dahi for best calcium absorption."
+    },
+    hi: {
+      name: "उबले अंडे और हलीम दूध",
+      desc: "3 उबले अंडे (चाट मसाला और काली मिर्च छिड़क कर) + 1 गिलास गर्म दूध (250ml) जिसमें 1 छोटा चम्मच हलीम बीज मिला हो।",
+      tip: "बिना तेल का झटपट नाश्ता! 1 चम्मच हलीम बीज को गर्म दूध में 10-15 मिनट भिगो दें ताकि वे फूल जाएं।",
+      caution: "दिन में 1-2 चम्मच से अधिक हलीम न लें और इसे हमेशा दूध या दही के साथ ही लें।"
+    }
+  },
+  {
+    id: "bf4", slot: "breakfast", type: "veg", quick: false,
+    kcal: 280, p: 24, f: 4, c: 35,
+    en: {
+      name: "High-Protein Soya Upma",
+      desc: "Upma made with 40g soya granules, green peas, carrots, and jeera/rai tadka.",
+      tip: "Use soya granules instead of regular rava/sooji so you get 24g protein in a light morning bowl.",
+      caution: "Use only 1 tsp oil for tadka and avoid adding cashews or sev on top."
+    },
+    hi: {
+      name: "हाई-प्रोटीन सोया उपमा",
+      desc: "40 ग्राम सोया ग्रेन्यूल्स (चूरा), हरी मटर, गाजर और जीरा/राई के तड़के से बना उपमा।",
+      tip: "सूजी की जगह सोया चूरा इस्तेमाल करने से सुबह ही 24 ग्राम प्रोटीन मिल जाता है।",
+      caution: "तड़के में केवल 1 चम्मच तेल डालें और ऊपर से काजू या सेव न डालें।"
+    }
+  },
+  {
+    id: "bf5", slot: "breakfast", type: "veg", quick: true,
+    kcal: 240, p: 15, f: 4, c: 35,
+    en: {
+      name: "Sprouted Chana Chaat",
+      desc: "1 large katori boiled sprouted chana mixed with chopped onion, tomato, green chilli, lemon juice & chaat masala.",
+      tip: "Lightly steaming or boiling sprouts makes them very easy on the stomach and prevents gas.",
+      caution: "Since protein is 15g here, pair with a higher-protein lunch (38–42g) or egg/chicken snack."
+    },
+    hi: {
+      name: "अंकुरित चना चाट",
+      desc: "1 बड़ी कटोरी उबले अंकुरित चने में बारीक प्याज़, टमाटर, हरी मिर्च, नींबू का रस और चाट मसाला मिलाएं।",
+      tip: "अंकुरित चने को हल्का उबाल लेने से वे आसानी से पच जाते हैं और गैस नहीं बनती।",
+      caution: "इसमें प्रोटीन 15g है, इसलिए दोपहर में 38-42g प्रोटीन वाला भोजन चुनें।"
+    }
+  },
+  {
+    id: "bf6", slot: "breakfast", type: "nonveg", quick: true,
+    kcal: 230, p: 26, f: 8, c: 10,
+    en: {
+      name: "Leftover Fish & Dahi",
+      desc: "100g leftover tawa fish or fish curry pieces, reheated and served with 1 katori fresh yoghurt.",
+      tip: "Zero-effort morning meal! Gives 26g protein + natural calcium from dahi in just 230 calories.",
+      caution: "Reheat fish gently on a covered tawa with 1 tbsp water instead of adding extra oil."
+    },
+    hi: {
+      name: "बची हुई फिश और दही",
+      desc: "100 ग्राम रात की बची हुई तवा फिश या फिश करी के पीस, गर्म करके 1 कटोरी ताज़ा दही के साथ खाएं।",
+      tip: "सुबह बिना मेहनत के सिर्फ 230 कैलोरी में 26 ग्राम प्रोटीन और दही से कैल्शियम मिलता है।",
+      caution: "मछली गर्म करते समय अतिरिक्त तेल न डालें, तवे पर 1 चम्मच पानी छिड़क कर ढक कर गर्म करें।"
+    }
+  },
+  {
+    id: "bf7", slot: "breakfast", type: "egg", quick: false,
+    kcal: 260, p: 18, f: 12, c: 15,
+    en: {
+      name: "Egg & Besan Chilla",
+      desc: "2 whole eggs beaten into 2 tbsp besan (gram flour) with green chillies & coriander, cooked as a savory pancake on tawa.",
+      tip: "Adding eggs into besan batter makes soft, fluffy chillas that don't stick and pack 18g protein.",
+      caution: "Brush tawa with just ½ tsp oil; do not pour oil around the edges."
+    },
+    hi: {
+      name: "अंडा और बेसन चीला",
+      desc: "2 पूरे अंडे और 2 बड़े चम्मच बेसन को हरी मिर्च और हरा धनिया डालकर फेंटें और तवे पर चीला बनाएं।",
+      tip: "बेसन में अंडा मिलाने से चीला नरम बनता है, तवे पर चिपकता नहीं और 18g प्रोटीन देता है।",
+      caution: "तवे पर केवल ½ छोटा चम्मच तेल लगाएं, किनारों पर ज़्यादा तेल न डालें।"
+    }
+  },
+  {
+    id: "bf8", slot: "breakfast", type: "veg", quick: false,
+    kcal: 310, p: 25, f: 5, c: 40,
+    en: {
+      name: "Soya Kheema Matar + 1 Roti",
+      desc: "40g minced soya chunks cooked quickly with green peas, ginger-garlic paste & garam masala. Served with 1 roti.",
+      tip: "Pulse boiled soya chunks in a mixer for 2 seconds to make tender kheema texture.",
+      caution: "Keep gravy thick and limit to 1 high-protein roti."
+    },
+    hi: {
+      name: "सोया कीमा मटर + 1 रोटी",
+      desc: "40 ग्राम सोया चूरा को हरी मटर, अदरक-लहसुन पेस्ट और गरम मसाले के साथ पकाएं। साथ में 1 रोटी।",
+      tip: "उबले सोया चंक्स को मिक्सी में 2 सेकंड चलाने से बढ़िया कीमा बन जाता है।",
+      caution: "सब्जी गाढ़ी रखें और केवल 1 हाई-प्रोटीन रोटी ही लें।"
+    }
+  },
+  {
+    id: "bf9", slot: "breakfast", type: "egg", quick: true,
+    kcal: 300, p: 23, f: 15, c: 15,
+    en: {
+      name: "Desi Masala Omelette + 1 Roti",
+      desc: "2 whole eggs + 2 egg whites beaten with turmeric, red chilli powder & onions. Served with 1 high-protein roti.",
+      tip: "Ready in 7 minutes. Haldi and onions keep it flavorful without needing butter or cheese.",
+      caution: "Never use butter or cheese; cook in 1 tsp cooking oil."
+    },
+    hi: {
+      name: "देसी मसाला ऑमलेट + 1 रोटी",
+      desc: "2 पूरे अंडे + 2 अंडे की सफेदी में हल्दी, लाल मिर्च और प्याज़ डालकर ऑमलेट बनाएं। साथ में 1 हाई-प्रोटीन रोटी।",
+      tip: "सिर्फ 7 मिनट में तैयार! हल्दी और प्याज़ से बिना मक्खन-चीज़ के बढ़िया स्वाद आता है।",
+      caution: "मक्खन या चीज़ न डालें; केवल 1 चम्मच तेल में बनाएं।"
+    }
+  },
+  {
+    id: "bf10", slot: "breakfast", type: "nonveg", quick: true,
+    kcal: 320, p: 28, f: 12, c: 20,
+    en: {
+      name: "Leftover Chicken Curry + 1 Roti",
+      desc: "1 katori of last night's chicken curry (mostly chicken pieces, less gravy) served with 1 high-protein roti.",
+      tip: "Highest protein breakfast (28g)! Scoop out the chicken pieces and leave oily gravy behind.",
+      caution: "Avoid scooping the top oil layer from the curry; strictly 1 roti."
+    },
+    hi: {
+      name: "बची हुई चिकन करी + 1 रोटी",
+      desc: "1 कटोरी रात की बची चिकन करी (ज़्यादा चिकन के पीस, कम ग्रेवी) और 1 हाई-प्रोटीन रोटी।",
+      tip: "सबसे ज़्यादा प्रोटीन (28g) वाला नाश्ता! तरी कम लें और चिकन के पीस ज़्यादा लें।",
+      caution: "ग्रेवी के ऊपर तैरता तेल न लें और केवल 1 रोटी खाएं।"
+    }
+  },
+
+  // LUNCH (10)
+  {
+    id: "lu1", slot: "lunch", type: "nonveg", quick: false,
+    kcal: 390, p: 40, f: 12, c: 30,
+    en: {
+      name: "Chicken Tariwala + 1 Roti + Salad",
+      desc: "150g homestyle chicken curry (cooked with desi spices) + 1 high-protein roti + 1 katori Cucumber/Radish salad.",
+      tip: "Cook extra chicken so you can reuse 50–100g for tomorrow's breakfast or evening snack!",
+      caution: "Weigh 150g chicken (about 3–4 medium pieces). Do not add extra oil while bhuno-ing masala."
+    },
+    hi: {
+      name: "चिकन तरीवाला + 1 रोटी + सलाद",
+      desc: "150 ग्राम घर का बना देसी मसालेदार चिकन + 1 हाई-प्रोटीन रोटी + 1 कटोरी खीरा/मूली सलाद।",
+      tip: "थोड़ा अतिरिक्त चिकन पकाएं ताकि अगले दिन के नाश्ते या शाम के स्नैक में काम आए!",
+      caution: "चिकन के 3-4 मध्यम पीस (150g) लें और मसाला भूनते समय ज़्यादा तेल न डालें।"
+    }
+  },
+  {
+    id: "lu2", slot: "lunch", type: "nonveg", quick: false,
+    kcal: 380, p: 35, f: 12, c: 30,
+    en: {
+      name: "Nagpuri Fish Curry + 1 Roti + Lauki",
+      desc: "150g fish cooked in tomato-garlic gravy + 1 high-protein roti + 1 katori Lauki sabzi.",
+      tip: "Shallow-sear fish on a tawa before adding to tomato-garlic gravy instead of deep-frying the fish.",
+      caution: "Never deep-fry fish pieces before making curry—that adds 150+ hidden oil calories."
+    },
+    hi: {
+      name: "नागपुरी फिश करी + 1 रोटी + लौकी",
+      desc: "150 ग्राम मछली टमाटर-लहसुन की ग्रेवी में + 1 हाई-प्रोटीन रोटी + 1 कटोरी लौकी की सब्जी।",
+      tip: "मछली को कढ़ाई में डीप फ्राई करने की बजाय तवे पर हल्का सेक कर ग्रेवी में डालें।",
+      caution: "करी बनाने से पहले मछली को डीप फ्राई बिल्कुल न करें।"
+    }
+  },
+  {
+    id: "lu3", slot: "lunch", type: "nonveg", quick: false,
+    kcal: 420, p: 42, f: 8, c: 45,
+    en: {
+      name: "Upgraded Dal-Chawal & Chicken Sukka",
+      desc: "1.5 big katori thick Dal + ½ katori white rice + 100g dry spicy chicken sukka.",
+      tip: "Follow the Dal-Chawal Rule: eat the big bowl of thick dal with a spoon like soup, with just ½ katori rice.",
+      caution: "Do not pour tadka ghee over the dal; keep rice strictly to ½ katori."
+    },
+    hi: {
+      name: "अपग्रेडेड दाल-चावल और चिकन सुक्का",
+      desc: "1.5 बड़ी कटोरी गाढ़ी दाल + ½ कटोरी सफेद चावल + 100 ग्राम सूखा मसालेदार चिकन सुक्का।",
+      tip: "दाल-चावल नियम अपनाएं: गाढ़ी दाल को सूप की तरह चम्मच से खाएं और चावल सिर्फ ½ कटोरी लें।",
+      caution: "दाल के ऊपर अलग से घी का तड़का न डालें और चावल ½ कटोरी से ज़्यादा न लें।"
+    }
+  },
+  {
+    id: "lu4", slot: "lunch", type: "veg", quick: false,
+    kcal: 400, p: 38, f: 6, c: 50,
+    en: {
+      name: "Soya Chunks Sabzi + ½ Rice + Red Bhaji",
+      desc: "50g Nutrela soya chunks cooked in rich onion-tomato gravy + ½ katori rice + Red bhaji (lal math).",
+      tip: "Pure veg powerhouse! 50g soya chunks delivers 26g protein on its own, boosted further by dal/bhaji.",
+      caution: "Measure 50g dry soya chunks before boiling; stick to ½ katori rice."
+    },
+    hi: {
+      name: "सोया चंक्स सब्जी + ½ चावल + लाल भाजी",
+      desc: "50 ग्राम न्यूट्रेला सोया चंक्स प्याज़-टमाटर की ग्रेवी में + ½ कटोरी चावल + लाल भाजी।",
+      tip: "शुद्ध शाकाहारी पावर-मील! 50 ग्राम सोया चंक्स अकेले 26 ग्राम प्रोटीन देते हैं।",
+      caution: "उबालने से पहले सूखे सोया 50 ग्राम नाप लें और चावल ½ कटोरी ही लें।"
+    }
+  },
+  {
+    id: "lu5", slot: "lunch", type: "egg", quick: false,
+    kcal: 410, p: 25, f: 20, c: 30,
+    en: {
+      name: "Dhaba Style Egg Curry + 1 Roti + Gawar",
+      desc: "3 whole eggs cooked in a spicy onion-tomato gravy + 1 high-protein roti + Gawar phali sabzi.",
+      tip: "Prick boiled eggs with a fork and roast in haldi + chilli on a dry tawa before adding to gravy.",
+      caution: "3 whole eggs have 15g natural fat, so keep cooking oil in the gravy to just 1 tsp."
+    },
+    hi: {
+      name: "ढाबा स्टाइल अंडा करी + 1 रोटी + ग्वार फली",
+      desc: "3 उबले अंडे मसालेदार ग्रेवी में + 1 हाई-प्रोटीन रोटी + ग्वार फली की सब्जी।",
+      tip: "उबले अंडों में कांटे से छेद करके सूखे तवे पर हल्दी-मिर्च के साथ भूनें, फिर ग्रेवी में डालें।",
+      caution: "3 अंडों में पहले से फैट होता है, इसलिए ग्रेवी में केवल 1 छोटा चम्मच तेल ही डालें।"
+    }
+  },
+  {
+    id: "lu6", slot: "lunch", type: "veg", quick: true,
+    kcal: 410, p: 32, f: 5, c: 55,
+    en: {
+      name: "One-Pot Soya Pulao + Onion Raita",
+      desc: "50g soya chunks pressure-cooked with 40g white rice, peas, carrots & whole spices (badi elaichi, laung) + large bowl onion raita.",
+      tip: "One-pot cooker meal! The large bowl of curd raita adds extra calcium and cools down the spices.",
+      caution: "Use 40g raw rice (less than ½ cup) so soya chunks outnumber the rice grains."
+    },
+    hi: {
+      name: "वन-पॉट सोया पुलाव + प्याज़ रायता",
+      desc: "50 ग्राम सोया चंक्स, 40 ग्राम चावल, मटर, गाजर और खड़े मसालों का कुकर पुलाव + 1 बड़ा कटोरा प्याज़ रायता।",
+      tip: "एक ही कुकर में झटपट बनने वाला खाना! दही के रायते से भरपूर कैल्शियम भी मिलता है।",
+      caution: "कच्चा चावल केवल 40 ग्राम (आधे कप से कम) लें ताकि पुलाव में सोया ज़्यादा रहे।"
+    }
+  },
+  {
+    id: "lu7", slot: "lunch", type: "veg", quick: false,
+    kcal: 420, p: 22, f: 12, c: 50,
+    en: {
+      name: "Masala Chana Sabzi + 1 Roti + Dahi",
+      desc: "1 big bowl boiled kala chana cooked dry with spices + 1 high-protein roti + 1 katori yoghurt.",
+      tip: "Keep a box of boiled kala chana in the fridge so this meal comes together in 10 minutes.",
+      caution: "Since protein is 22g here, pick high-protein snacks (soya/eggs/chicken) in the evening."
+    },
+    hi: {
+      name: "मसाला काला चना + 1 रोटी + दही",
+      desc: "1 बड़ा कटोरा सूखा मसालेदार काला चना + 1 हाई-प्रोटीन रोटी + 1 कटोरी दही।",
+      tip: "फ्रिज में उबले काले चने का डिब्बा रखें ताकि यह लंच 10 मिनट में तैयार हो जाए।",
+      caution: "इसमें 22g प्रोटीन है, इसलिए शाम के स्नैक्स में सोया, अंडा या चिकन चुनें।"
+    }
+  },
+  {
+    id: "lu8", slot: "lunch", type: "nonveg", quick: false,
+    kcal: 390, p: 40, f: 10, c: 30,
+    en: {
+      name: "Chicken & Drumstick (Munga) Curry",
+      desc: "150g chicken cooked with drumsticks (shevga/munga) for extra bone-health nutrients + ½ katori rice + cucumber slices.",
+      tip: "Drumsticks (munga) are rich in calcium, phosphorus & vitamin C—a traditional superfood for strong bones!",
+      caution: "Keep rice to ½ katori and chew the drumstick pulp well for bone-building minerals."
+    },
+    hi: {
+      name: "चिकन और मुनगा (सहजन) करी + ½ चावल",
+      desc: "150 ग्राम चिकन और मुनगा (सहजन) की हड्डियों के लिए पौष्टिक करी + ½ कटोरी चावल + खीरा।",
+      tip: "मुनगा (सहजन) में भरपूर कैल्शियम और फास्फोरस होता है—हड्डियों की मजबूती के लिए सर्वोत्तम!",
+      caution: "चावल केवल ½ कटोरी लें और मुनगे का गूदा अच्छी तरह चबाकर खाएं।"
+    }
+  },
+  {
+    id: "lu9", slot: "lunch", type: "nonveg", quick: false,
+    kcal: 390, p: 42, f: 12, c: 30,
+    en: {
+      name: "Thick Dal & Tawa Fish + Cabbage",
+      desc: "1 large katori thick dal + 100g tawa fish (marinated in haldi, chilli, lemon) + Cabbage sabzi.",
+      tip: "42g protein without roti or rice! The thick dal + cabbage keeps you completely full.",
+      caution: "Use a non-stick tawa with just 1 tsp oil to roast the marinated fish."
+    },
+    hi: {
+      name: "गाढ़ी दाल + तवा फिश + पत्तागोभी",
+      desc: "1 बड़ी कटोरी गाढ़ी दाल + 100 ग्राम तवा फिश (हल्दी, मिर्च, नींबू में मैरीनेट) + पत्तागोभी की सब्जी।",
+      tip: "बिना रोटी-चावल के भी 42 ग्राम प्रोटीन! गाढ़ी दाल और पत्तागोभी से पेट पूरा भर जाता है।",
+      caution: "मछली सेकने के लिए नॉन-स्टिक तवे पर केवल 1 चम्मच तेल लगाएं।"
+    }
+  },
+  {
+    id: "lu10", slot: "lunch", type: "veg", quick: false,
+    kcal: 410, p: 32, f: 8, c: 50,
+    en: {
+      name: "Soya & Aloo Sabzi + 1 Roti + Palak",
+      desc: "50g soya chunks cooked with a small amount of pan-fried potatoes in desi gravy + 1 high-protein roti + Palak sabzi.",
+      tip: "If you crave aloo, combine a few cubes with 50g soya chunks so you still hit 32g protein.",
+      caution: "Use only ½ small potato (pan-roasted, not fried) and stick to 1 roti."
+    },
+    hi: {
+      name: "सोया और आलू सब्जी + 1 रोटी + पालक",
+      desc: "50 ग्राम सोया चंक्स थोड़े से भुने आलू के साथ देसी ग्रेवी में + 1 हाई-प्रोटीन रोटी + पालक की सब्जी।",
+      tip: "आलू खाने का मन हो तो 50 ग्राम सोया चंक्स के साथ थोड़ा आलू मिलाकर बनाएं, 32g प्रोटीन मिलेगा।",
+      caution: "आलू सिर्फ आधा छोटा टुकड़ा (तवे पर भुना हुआ) डालें और 1 ही रोटी लें।"
+    }
+  },
+
+  // SNACKS (10 - Pick TWO different ones a day)
+  {
+    id: "sn1", slot: "snacks", type: "veg", quick: true,
+    kcal: 105, p: 15, f: 0.5, c: 10,
+    en: {
+      name: "Chatpata Soya Chunks",
+      desc: "30g Nutrela defatted soya chunks, boiled, squeezed, and pan-roasted with chaat masala & red chilli powder.",
+      tip: "Crunchy, tangy, and packs 15g protein in just 105 calories with almost zero fat!",
+      caution: "Always boil and squeeze soya chunks first—never roast dry raw soya chunks directly."
+    },
+    hi: {
+      name: "चटपटा सोया चंक्स",
+      desc: "30 ग्राम न्यूट्रेला सोया चंक्स उबालकर, निचोड़कर तवे पर चाट मसाला और लाल मिर्च के साथ भूनें।",
+      tip: "सिर्फ 105 कैलोरी और लगभग बिना फैट के 15 ग्राम प्रोटीन देने वाला चटपटा स्नैक!",
+      caution: "सोया चंक्स को हमेशा पहले उबालकर निचोड़ें, कच्चा सीधे न भूनें।"
+    }
+  },
+  {
+    id: "sn2", slot: "snacks", type: "veg", quick: true,
+    kcal: 120, p: 8, f: 4, c: 12,
+    en: {
+      name: "Halim Yoghurt (Dahi)",
+      desc: "1 cup yoghurt (dahi) mixed with 1 tbsp soaked Halim seeds and roasted jeera powder.",
+      tip: "Super-food for bone density! Soak Halim seeds in 3 tbsp water for 15 mins before stirring into dahi.",
+      caution: "Do not swallow dry Halim seeds without soaking—they absorb water rapidly."
+    },
+    hi: {
+      name: "हलीम दही",
+      desc: "1 कप ताज़ा दही में 1 बड़ा चम्मच भीगे हुए हलीम बीज और भुना जीरा पाउडर मिलाएं।",
+      tip: "हड्डियों की मजबूती के लिए सर्वोत्तम! हलीम को 15 मिनट पानी में भिगोकर दही में मिलाएं।",
+      caution: "सूखे हलीम बीज बिना भिगोए कभी न निगलें।"
+    }
+  },
+  {
+    id: "sn3", slot: "snacks", type: "egg", quick: true,
+    kcal: 120, p: 15, f: 5, c: 2,
+    en: {
+      name: "Chatpata Boiled Eggs",
+      desc: "3 boiled egg whites + 1 whole egg, chopped and tossed with chaat masala, lemon juice & onions.",
+      tip: "Tastes like street-style egg chaat while delivering 15g lean protein in 120 kcal.",
+      caution: "Keep only 1 yolk here to save calories for dinner."
+    },
+    hi: {
+      name: "चटपटा उबला अंडा चाट",
+      desc: "3 उबले अंडे की सफेदी + 1 पूरा उबला अंडा काटकर प्याज़, नींबू और चाट मसाले के साथ मिलाएं।",
+      tip: "ठेले वाली अंडा चाट जैसा स्वाद और सिर्फ 120 कैलोरी में 15 ग्राम प्रोटीन!",
+      caution: "कैलोरी कम रखने के लिए केवल 1 अंडे की जर्दी (पीला भाग) रखें।"
+    }
+  },
+  {
+    id: "sn4", slot: "snacks", type: "veg", quick: true,
+    kcal: 140, p: 6, f: 12, c: 5,
+    en: {
+      name: "Masala Peanuts (Strict 25g)",
+      desc: "A strict portion of 25g roasted groundnuts mixed with chopped onion, tomato & green chilli.",
+      tip: "Adding chopped onion, tomato & coriander makes 25g peanuts look and feel like a full bowl!",
+      caution: "Strictly measure 25g (about 2 tbsp)—peanuts are calorie-dense if eaten by the handful."
+    },
+    hi: {
+      name: "मसाला मूंगफली (सिर्फ 25 ग्राम)",
+      desc: "25 ग्राम भुनी हुई मूंगफली में बारीक प्याज़, टमाटर और हरी मिर्च मिलाएं।",
+      tip: "प्याज़-टमाटर मिलाने से 25 ग्राम मूंगफली भी पूरी कटोरी भरकर लगती है।",
+      caution: "25 ग्राम (लगभग 2 बड़े चम्मच) से ज़्यादा बिल्कुल न लें—मूंगफली में कैलोरी ज़्यादा होती है।"
+    }
+  },
+  {
+    id: "sn5", slot: "snacks", type: "veg", quick: true,
+    kcal: 80, p: 6, f: 1, c: 12,
+    en: {
+      name: "Sprouts Bhel",
+      desc: "½ cup boiled sprouts tossed with raw onions, tomatoes, green chillies & lemon juice.",
+      tip: "Only 80 calories! Great with evening chai when you want something crunchy and fresh.",
+      caution: "Skip sev or farsan on top to avoid deep-fried oil."
+    },
+    hi: {
+      name: "स्प्राउट्स भेल",
+      desc: "½ कप उबले अंकुरित अनाज में कच्चा प्याज़, टमाटर, हरी मिर्च और नींबू का रस मिलाएं।",
+      tip: "सिर्फ 80 कैलोरी! शाम की चाय के साथ कुरकुरा और ताज़ा विकल्प।",
+      caution: "ऊपर से सेव या फरसाण न डालें।"
+    }
+  },
+  {
+    id: "sn6", slot: "snacks", type: "veg", quick: true,
+    kcal: 120, p: 8, f: 5, c: 12,
+    en: {
+      name: "Halim Warm Milk",
+      desc: "1 cup warm milk mixed with 1 tsp Halim seeds.",
+      tip: "Ideal before bedtime or in the evening—calcium + iron + restful sleep.",
+      caution: "Do not add sugar; add a pinch of elaichi (cardamom) powder for natural sweetness."
+    },
+    hi: {
+      name: "हलीम वाला गर्म दूध",
+      desc: "1 कप गर्म दूध में 1 छोटा चम्मच हलीम बीज मिलाकर लें।",
+      tip: "शाम को या सोने से पहले बहुत लाभकारी—कैल्शियम, आयरन और अच्छी नींद के लिए बढ़िया।",
+      caution: "चीनी न डालें; स्वाद के लिए चुटकी भर इलायची पाउडर डाल सकती हैं।"
+    }
+  },
+  {
+    id: "sn7", slot: "snacks", type: "nonveg", quick: true,
+    kcal: 80, p: 15, f: 2, c: 0,
+    en: {
+      name: "Chicken Tikka Bites",
+      desc: "50g leftover roasted chicken pieces, warmed up with a squeeze of lemon & chaat masala.",
+      tip: "15g pure protein in just 80 calories! Pair this with Halim Yoghurt or Makhana as your 2nd snack.",
+      caution: "Warm in a covered pan with a splash of water so chicken stays juicy without oil."
+    },
+    hi: {
+      name: "चिकन टिक्का बाइट्स",
+      desc: "50 ग्राम बचे हुए भुने चिकन के टुकड़े, गर्म करके नींबू और चाट मसाले के साथ लें।",
+      tip: "सिर्फ 80 कैलोरी में 15 ग्राम शुद्ध प्रोटीन! इसे दूसरे स्नैक के रूप में हलीम दही या मखाने के साथ लें।",
+      caution: "तेल डालने की बजाय कढ़ाई में 1 चम्मच पानी डालकर ढक कर गर्म करें ताकि चिकन नरम रहे।"
+    }
+  },
+  {
+    id: "sn8", slot: "snacks", type: "veg", quick: true,
+    kcal: 110, p: 6, f: 2, c: 18,
+    en: {
+      name: "Masala Boiled Chana",
+      desc: "½ katori dry boiled chana tossed with salt, black pepper & chaat masala.",
+      tip: "High fiber keeps evening hunger away until dinner.",
+      caution: "Stick to ½ katori so you leave room for dinner."
+    },
+    hi: {
+      name: "मसाला उबला चना",
+      desc: "½ कटोरी उबले काले चने में नमक, काली मिर्च और चाट मसाला मिलाएं।",
+      tip: "फाइबर से भरपूर, जिससे रात के खाने तक भूख नहीं लगती।",
+      caution: "½ कटोरी से ज़्यादा न लें।"
+    }
+  },
+  {
+    id: "sn9", slot: "snacks", type: "veg", quick: false,
+    kcal: 100, p: 15, f: 0.5, c: 10,
+    en: {
+      name: "Soya Sticks (Homemade)",
+      desc: "30g boiled & squeezed soya chunks crisped in an air fryer or on a dry tawa with peri-peri or desi masala.",
+      tip: "Feels like eating crunchy namkeen while giving 15g protein!",
+      caution: "Press water out thoroughly before roasting on low flame so they turn crisp."
+    },
+    hi: {
+      name: "घर के बने क्रिस्पी सोया स्टिक्स",
+      desc: "30 ग्राम उबले व निचोड़े सोया चंक्स को एयर फ्रायर या सूखे तवे पर देसी मसाले के साथ कुरकुरा भूनें।",
+      tip: "नमकीन जैसा कुरकुरा स्वाद और 15 ग्राम प्रोटीन!",
+      caution: "धीमी आंच पर भूनने से पहले पानी अच्छी तरह निचोड़ लें।"
+    }
+  },
+  {
+    id: "sn10", slot: "snacks", type: "veg", quick: true,
+    kcal: 120, p: 3, f: 4, c: 15,
+    en: {
+      name: "Roasted Makhana",
+      desc: "1 large cup of fox nuts (makhana) roasted on a tawa with ½ tsp ghee, salt & black pepper.",
+      tip: "Rich in calcium and magnesium for joint & bone comfort.",
+      caution: "Measure ½ tsp ghee (counts toward your daily 3–4 tsp oil/ghee limit) and pair with a 15g protein snack."
+    },
+    hi: {
+      name: "भुना मखाना",
+      desc: "1 बड़ा कप मखाना तवे पर ½ छोटा चम्मच घी, नमक और काली मिर्च डालकर भूनें।",
+      tip: "जोड़ों और हड्डियों के लिए कैल्शियम और मैग्नीशियम से भरपूर।",
+      caution: "½ चम्मच घी आपके रोज़ के 3-4 चम्मच तेल/घी में गिना जाएगा। इसके साथ दूसरा स्नैक 15g प्रोटीन वाला चुनें।"
+    }
+  },
+
+  // DINNER (10)
+  {
+    id: "di1", slot: "dinner", type: "nonveg", quick: false,
+    kcal: 360, p: 35, f: 10, c: 25,
+    en: {
+      name: "Tawa Fish & Kadu Sabzi + 1 Roti",
+      desc: "150g pan-roasted fish (haldi, red chilli, garlic paste) + large bowl of kadu (pumpkin) sabzi + 1 high-protein roti.",
+      tip: "Fish digests very easily at night and gives 35g protein without heaviness.",
+      caution: "Do not add jaggery/sugar to kadu sabzi; use methi dana & amchur for flavor."
+    },
+    hi: {
+      name: "तवा फिश + कद्दू सब्जी + 1 रोटी",
+      desc: "150 ग्राम तवे पर भुनी मछली (हल्दी, मिर्च, लहसुन पेस्ट) + 1 बड़ा कटोरा कद्दू की सब्जी + 1 हाई-प्रोटीन रोटी।",
+      tip: "रात में मछली बहुत आसानी से पच जाती है और बिना भारीपन के 35 ग्राम प्रोटीन देती है।",
+      caution: "कद्दू की सब्जी में गुड़ या चीनी न डालें; मेथी दाना और अमचूर से स्वाद बढ़ाएं।"
+    }
+  },
+  {
+    id: "di2", slot: "dinner", type: "egg", quick: true,
+    kcal: 340, p: 24, f: 17, c: 20,
+    en: {
+      name: "Egg & Methi Bhurji + 1 Roti",
+      desc: "3 whole eggs scrambled with a large bunch of fresh methi leaves, ginger & garlic + 1 high-protein roti.",
+      tip: "Fresh methi leaves add calcium, fiber, and great aroma—ready in 10 minutes!",
+      caution: "Cook in 1 tsp oil; 3 whole eggs already provide healthy fats."
+    },
+    hi: {
+      name: "अंडा और मेथी भुर्जी + 1 रोटी",
+      desc: "3 पूरे अंडे ताज़ी मेथी के पत्तों, अदरक और लहसुन के साथ पकाएं + 1 हाई-प्रोटीन रोटी।",
+      tip: "ताज़ी मेथी से कैल्शियम और फाइबर मिलता है—सिर्फ 10 मिनट में तैयार!",
+      caution: "केवल 1 चम्मच तेल में बनाएं और 1 ही रोटी लें।"
+    }
+  },
+  {
+    id: "di3", slot: "dinner", type: "nonveg", quick: false,
+    kcal: 320, p: 42, f: 10, c: 10,
+    en: {
+      name: "Chicken Tikka & Semi Phali (No Roti)",
+      desc: "150g chicken marinated in dahi & tandoori masala, pan-roasted + Semi phali (flat beans) sabzi. No roti or rice.",
+      tip: "Highest dinner protein (42g) with ultra-low carbs (10g) for effortless overnight digestion!",
+      caution: "Marinate chicken in hung/thick dahi + lemon + spices for 20 mins so it stays tender with 1 tsp oil."
+    },
+    hi: {
+      name: "चिकन टिक्का और सेमी फली (बिना रोटी)",
+      desc: "150 ग्राम चिकन दही और तंदूरी मसाले में मैरीनेट करके तवे पर भुना हुआ + सेमी फली की सब्जी। रोटी-चावल नहीं।",
+      tip: "रात के लिए सबसे हल्का और 42 ग्राम प्रोटीन वाला डिनर!",
+      caution: "चिकन को गाढ़े दही और नींबू में 20 मिनट मैरीनेट करें ताकि कम तेल में भी नरम बने।"
+    }
+  },
+  {
+    id: "di4", slot: "dinner", type: "veg", quick: false,
+    kcal: 340, p: 30, f: 6, c: 40,
+    en: {
+      name: "Saag Soya (Palak Soya) + 1 Roti",
+      desc: "50g soya chunks cooked in a rich, spiced palak puree (like palak paneer) + 1 high-protein roti.",
+      tip: "Tastes just like restaurant Palak Paneer, with double the protein (30g) and a fraction of the fat!",
+      caution: "Avoid adding malai/cream on top of the palak gravy."
+    },
+    hi: {
+      name: "साग सोया (पालक सोया) + 1 रोटी",
+      desc: "50 ग्राम सोया चंक्स मसालेदार पालक की ग्रेवी में (पालक पनीर जैसा) + 1 हाई-प्रोटीन रोटी।",
+      tip: "पालक पनीर जैसा स्वाद, लेकिन दोगुना प्रोटीन (30g) और बहुत कम फैट!",
+      caution: "ग्रेवी के ऊपर मलाई या क्रीम न डालें।"
+    }
+  },
+  {
+    id: "di5", slot: "dinner", type: "nonveg", quick: true,
+    kcal: 330, p: 35, f: 10, c: 20,
+    en: {
+      name: "Light Dal & Dry Tawa Fish + Salad",
+      desc: "1 large katori dal tadka + 100g dry tawa fish + side of green salad (cucumber, radish, onion).",
+      tip: "Light, comforting, and high-protein (35g) without needing roti or rice at night.",
+      caution: "Keep tadka to 1 tsp oil/ghee for the whole dal."
+    },
+    hi: {
+      name: "हल्की दाल + सूखी तवा फिश + सलाद",
+      desc: "1 बड़ी कटोरी दाल तड़का + 100 ग्राम सूखी तवा फिश + हरा सलाद (खीरा, मूली, प्याज़)।",
+      tip: "बिना रोटी-चावल के हल्का, सुपाच्य और 35 ग्राम प्रोटीन वाला रात का खाना।",
+      caution: "दाल के तड़के में केवल 1 चम्मच तेल/घी ही डालें।"
+    }
+  },
+  {
+    id: "di6", slot: "dinner", type: "nonveg", quick: true,
+    kcal: 330, p: 38, f: 8, c: 25,
+    en: {
+      name: "Homestyle Chicken & Munga + ½ Rice",
+      desc: "150g light chicken curry cooked with drumsticks (munga) + ½ katori rice.",
+      tip: "Warm, soothing broth with drumsticks for calcium and 38g protein.",
+      caution: "Strictly ½ katori rice; avoid heavy cream or coconut paste in gravy."
+    },
+    hi: {
+      name: "होमस्टाइल चिकन और मुनगा + ½ चावल",
+      desc: "150 ग्राम हल्की चिकन और मुनगा (सहजन) की तरीदार करी + ½ कटोरी चावल।",
+      tip: "हड्डियों के लिए कैल्शियम और 38 ग्राम प्रोटीन देने वाला हल्का डिनर।",
+      caution: "चावल केवल ½ कटोरी लें और ग्रेवी में नारियल या मलाई न डालें।"
+    }
+  },
+  {
+    id: "di7", slot: "dinner", type: "veg", quick: false,
+    kcal: 320, p: 25, f: 5, c: 45,
+    en: {
+      name: "Soya Kheema & Lauki + 1 Roti",
+      desc: "40g minced soya cooked with dry desi spices + Lauki sabzi + 1 high-protein roti.",
+      tip: "Lauki keeps dinner super light on digestion while soya delivers 25g protein.",
+      caution: "Stick to 1 high-protein roti."
+    },
+    hi: {
+      name: "सोया कीमा + लौकी सब्जी + 1 रोटी",
+      desc: "40 ग्राम सोया चूरा सूखे देसी मसालों के साथ + लौकी की सब्जी + 1 हाई-प्रोटीन रोटी।",
+      tip: "लौकी रात में पाचन को हल्का रखती है और सोया से 25 ग्राम प्रोटीन मिलता है।",
+      caution: "केवल 1 ही हाई-प्रोटीन रोटी लें।"
+    }
+  },
+  {
+    id: "di8", slot: "dinner", type: "veg", quick: false,
+    kcal: 340, p: 15, f: 8, c: 50,
+    en: {
+      name: "Dry Chana Masala + Dhemsa + 1 Roti",
+      desc: "1 large bowl of dry boiled chana masala + Dhemsa (tinda) sabzi + 1 high-protein roti.",
+      tip: "Add ginger and ajwain while boiling chana so it digests smoothly at night.",
+      caution: "Protein is 15g here—only choose this dinner on days when breakfast + lunch + snacks already gave 85g+ protein."
+    },
+    hi: {
+      name: "सूखा चना मसाला + ढेमसा (टिंडा) + 1 रोटी",
+      desc: "1 बड़ा कटोरा सूखा उबला चना मसाला + ढेमसा (टिंडा) की सब्जी + 1 हाई-प्रोटीन रोटी।",
+      tip: "चना उबालते समय अदरक और अजवाइन डालें ताकि रात में आसानी से पच जाए।",
+      caution: "इसमें 15g प्रोटीन है—इसे उसी दिन चुनें जब सुबह और दोपहर में 85g+ प्रोटीन पूरा हो चुका हो।"
+    }
+  },
+  {
+    id: "di9", slot: "dinner", type: "egg", quick: false,
+    kcal: 350, p: 24, f: 15, c: 30,
+    en: {
+      name: "Egg Curry & Karela + 1 Roti",
+      desc: "3 boiled eggs in a thin onion-tomato tari + Karela sabzi + 1 high-protein roti.",
+      tip: "Karela balances blood sugar and pairs wonderfully with spicy egg tari.",
+      caution: "Pan-roast karela with 1 tsp oil; never deep-fry karela."
+    },
+    hi: {
+      name: "अंडा करी + करेला सब्जी + 1 रोटी",
+      desc: "3 उबले अंडे पतली प्याज़-टमाटर की तरी में + करेले की सब्जी + 1 हाई-प्रोटीन रोटी।",
+      tip: "करेला शुगर नियंत्रण में मदद करता है और मसालेदार अंडा तरी के साथ स्वादिष्ट लगता है।",
+      caution: "करेले को 1 चम्मच तेल में धीमी आंच पर भूनें, डीप फ्राई न करें।"
+    }
+  },
+  {
+    id: "di10", slot: "dinner", type: "nonveg", quick: false,
+    kcal: 360, p: 35, f: 12, c: 25,
+    en: {
+      name: "Fish Sukka & Kudru + 1 Roti",
+      desc: "150g dry spicy fish fry (tawa roasted) + Kudru (tendli) sabzi + 1 high-protein roti.",
+      tip: "Marinate fish with haldi, red chilli, garlic & lemon, then sear on a hot tawa for crispy edges.",
+      caution: "Use 1 tsp oil on tawa—do not shallow-fry in pools of oil."
+    },
+    hi: {
+      name: "फिश सुक्का + कुंदरू सब्जी + 1 रोटी",
+      desc: "150 ग्राम तवे पर भुनी मसालेदार फिश + कुंदरू (तेंदली) की सब्जी + 1 हाई-प्रोटीन रोटी।",
+      tip: "मछली को हल्दी, मिर्च, लहसुन और नींबू लगाकर गर्म तवे पर सेकें।",
+      caution: "तवे पर केवल 1 छोटा चम्मच तेल लगाएं, ज़्यादा तेल में न तलें।"
+    }
+  }
+];
+
+const RULES_DATA = [
+  {
+    en: {
+      title: "1. The Dal-Chawal Ratio Rule",
+      body: "Instead of a plate of rice with dal poured over it, reverse the ratio: take a LARGE bowl of thick dal (eat it like soup with a spoon) and just 1 small katori (½ cup) of white rice on the side.",
+      warn: "Caution: Rice should be a small side dish, never the base of the plate."
+    },
+    hi: {
+      title: "1. दाल-चावल का सही अनुपात",
+      body: "थाली भर चावल के ऊपर दाल डालने की बजाय अनुपात उल्टा करें: एक बड़ा कटोरा गाढ़ी दाल लें (सूप की तरह चम्मच से खाएं) और साथ में केवल 1 छोटी कटोरी (आधा कप) चावल लें।",
+      warn: "सावधानी: चावल केवल साइड डिश है, मुख्य भोजन नहीं।"
+    }
+  },
+  {
+    en: {
+      title: "2. Daily Cooking Oil Limit (3–4 Teaspoons)",
+      body: "Avoid deep frying completely. Limit total daily cooking oil/ghee to 3–4 teaspoons across the entire day. Use desi spices (garam masala, jeera, haldi, chaat masala, lemon) liberally so food is never bland.",
+      warn: "Caution: Deep-fried papad, sev, or frying fish/karela in excess oil adds 200+ hidden calories."
+    },
+    hi: {
+      title: "2. रोज़ाना तेल की सीमा (3–4 छोटे चम्मच)",
+      body: "डीप फ्राइंग (तलना) पूरी तरह बंद रखें। पूरे दिन में कुल तेल/घी 3–4 छोटे चम्मच तक ही सीमित रखें। स्वाद के लिए गरम मसाला, जीरा, हल्दी, चाट मसाला और नींबू खुलकर इस्तेमाल करें।",
+      warn: "सावधानी: तला पापड़, सेव या ज़्यादा तेल में भुनी सब्जी 200+ अतिरिक्त कैलोरी बढ़ा देती है।"
+    }
+  },
+  {
+    en: {
+      title: "3. Calcium Absorption Rule (Halim + Dairy)",
+      body: "Halim seeds (Aliv / Halo) are packed with calcium and iron for strong bones. Always soak them for 10–15 minutes and pair them with dairy (warm milk or dahi) for maximum absorption.",
+      warn: "Caution: Limit Halim to 1–2 teaspoons a day and never eat dry unsoaked seeds."
+    },
+    hi: {
+      title: "3. कैल्शियम सोखने का नियम (हलीम + दूध/दही)",
+      body: "हलीम (अलीव) के बीज हड्डियों के लिए कैल्शियम और आयरन का खज़ाना हैं। इन्हें हमेशा 10-15 मिनट भिगोकर दूध या दही के साथ ही लें।",
+      warn: "सावधानी: दिन में 1-2 चम्मच से अधिक हलीम न लें और सूखे बीज सीधे न खाएं।"
+    }
+  },
+  {
+    en: {
+      title: "4. Low-Effort Batch Cooking",
+      body: "Cook chicken or fish curries in slightly larger batches at lunch/dinner so leftovers can be quickly reheated for next morning's breakfast or evening snacks. Use a pressure cooker for one-pot soya pulaos.",
+      warn: "Tip: Keep a box of boiled kala chana and soaked soya chunks ready in the fridge."
+    },
+    hi: {
+      title: "4. कम मेहनत वाली स्मार्ट कुकिंग",
+      body: "चिकन या फिश करी थोड़ा ज़्यादा बनाएं ताकि बचे हुए पीस अगले दिन के नाश्ते या शाम के स्नैक में काम आ सकें। सोया पुलाव एक ही कुकर में झटपट बनाएं।",
+      warn: "सुझाव: फ्रिज में उबले काले चने का डिब्बा तैयार रखें।"
+    }
+  },
+  {
+    en: {
+      title: "5. The 1 High-Protein Roti Rule",
+      body: "Limit high-protein roti to 1 per meal. Fill the rest of your stomach with sabzi, thick dal, curd, and protein portions. Make homemade high-protein atta by mixing 70% whole wheat + 20% soya flour + 10% besan.",
+      warn: "Caution: Do not take a 2nd roti even if gravy is left over—finish the gravy with a spoon!"
+    },
+    hi: {
+      title: "5. प्रति भोजन केवल 1 हाई-प्रोटीन रोटी",
+      body: "एक समय के खाने में केवल 1 हाई-प्रोटीन रोटी लें। बाकी पेट सब्जी, गाढ़ी दाल, दही और प्रोटीन से भरें। घर पर हाई-प्रोटीन आटा बनाने के लिए 70% गेहूं + 20% सोया आटा + 10% बेसन मिलाएं।",
+      warn: "सावधानी: ग्रेवी बच जाने पर दूसरी रोटी न लें—बची ग्रेवी चम्मच से खा लें!"
+    }
+  },
+  {
+    en: {
+      title: "6. Easy No-Scale Kitchen Portions",
+      body: "• 150g Chicken / Fish = Size of 1 full open palm (or 3–4 medium curry pieces)\n• 40–50g Dry Soya Chunks = 1 heaped katori (before boiling)\n• ½ Katori Rice = 1 small teacup / half standard katori\n• 1 High-Protein Roti = 1 medium phulka (30g dough)",
+      warn: "Consistency matters more than perfection!"
+    },
+    hi: {
+      title: "6. बिना तराज़ू के आसान नाप (कटोरी और हाथ से)",
+      body: "• 150g चिकन / मछली = पूरी खुली हथेली के बराबर (या 3-4 मध्यम पीस)\n• 40–50g सूखे सोया चंक्स = 1 भरी हुई कटोरी (उबालने से पहले)\n• ½ कटोरी चावल = 1 छोटा चाय का कप\n• 1 हाई-प्रोटीन रोटी = 1 मध्यम फुल्का (30g आटा)",
+      warn: "हर दिन नियम का पालन करना सबसे ज़रूरी है!"
+    }
+  }
+];
+
+const FAQ_DATA = [
+  {
+    en: { q: "What should I eat on pure vegetarian days (Tuesday/Thursday/fasts)?", a: "Pick Masala Soya Poha or Soya Upma for breakfast (23–24g P), Soya Chunks Sabzi or One-Pot Soya Pulao for lunch (32–38g P), Chatpata Soya Chunks + Halim Dahi for snacks (23g P), and Saag Soya for dinner (30g P). You will still easily cross 105g pure vegetarian protein!" },
+    hi: { q: "मंगलवार/गुरुवार या शुद्ध शाकाहारी दिनों में क्या खाएं?", a: "नाश्ते में मसाला सोया पोहा या सोया उपमा (23-24g प्रोटीन), दोपहर में सोया चंक्स सब्जी या सोया पुलाव (32-38g प्रोटीन), शाम को चटपटा सोया चंक्स + हलीम दही (23g प्रोटीन), और रात में साग सोया (30g प्रोटीन) लें। बिना अंडे-चिकन के भी 105g+ प्रोटीन पूरा हो जाएगा!" }
+  },
+  {
+    en: { q: "How do I prepare Halim (Aliv) seeds properly?", a: "Put 1 teaspoon of Halim seeds in ¼ cup warm water or warm milk for 10–15 minutes. They will swell up and form a soft gel. Drink with warm milk or mix into 1 cup fresh dahi with roasted jeera. Never eat dry Halim seeds directly." },
+    hi: { q: "हलीम (अलीव) के बीज सही तरीके से कैसे तैयार करें?", a: "1 छोटा चम्मच हलीम बीज को ¼ कप गर्म पानी या गर्म दूध में 10-15 मिनट भिगो दें। वे फूलकर नरम जेली जैसे हो जाएंगे। फिर इन्हें गर्म दूध या दही में मिलाकर लें। सूखे बीज सीधे न खाएं।" }
+  },
+  {
+    en: { q: "Does soya cause gas, bloating, or thyroid issues?", a: "Eating 40–50g soya chunks a day is completely safe and recommended for bone health. Always boil soya chunks in salted water for 5 minutes and squeeze out the frothy water completely before cooking—this removes compounds that cause bloating. If you take thyroid tablets, keep a 4-hour gap between your morning thyroid pill and soya." },
+    hi: { q: "क्या सोया खाने से गैस या थायरॉइड की समस्या होती है?", a: "रोज़ 40-50 ग्राम सोया खाना पूरी तरह सुरक्षित और हड्डियों के लिए फायदेमंद है। पकाने से पहले सोया को नमक वाले पानी में 5 मिनट उबालकर सारा झाग वाला पानी निचोड़ दें—इससे गैस नहीं बनेगी। यदि आप सुबह थायरॉइड की गोली लेती हैं, तो गोली और सोया के बीच 4 घंटे का अंतर रखें।" }
+  },
+  {
+    en: { q: "Can I drink my regular morning/evening Chai?", a: "Yes! You can enjoy 1–2 cups of tea a day. Just limit sugar to ½ tsp per cup (or use stevia/no sugar) and avoid biscuits, khari, or rusks—pair your tea with Roasted Makhana, Sprouts Bhel, or Chatpata Soya instead." },
+    hi: { q: "क्या मैं रोज़ की सुबह/शाम की चाय पी सकती हूँ?", a: "हाँ! आप दिन में 1-2 कप चाय पी सकती हैं। बस चीनी ½ चम्मच तक सीमित रखें और चाय के साथ बिस्किट, खारी या टोस्ट न खाएं—उसकी जगह भुना मखाना, स्प्राउट्स भेल या सोया लें।" }
+  },
+  {
+    en: { q: "What if I still feel hungry after eating 1 roti?", a: "Never take a 2nd roti or extra rice. Instead, take an extra katori of thick dal, lauki/palak sabzi, cucumber salad, or a bowl of plain dahi. These fill your stomach with almost zero extra calories." },
+    hi: { q: "1 रोटी खाने के बाद भी भूख लगे तो क्या करें?", a: "दूसरी रोटी या अतिरिक्त चावल न लें। उसकी जगह 1 कटोरी गाढ़ी दाल, लौकी/पालक की सब्जी, खीरा सलाद या सादा दही और ले लें। इससे पेट भर जाएगा और कैलोरी भी नहीं बढ़ेगी।" }
+  },
+  {
+    en: { q: "How do I make High-Protein Atta at home?", a: "Mix 700g whole wheat atta (gehu) + 200g soya flour + 100g besan (chickpea flour). Knead with warm water for soft rotis that stay tender even hours later." },
+    hi: { q: "घर पर हाई-प्रोटीन आटा कैसे तैयार करें?", a: "700 ग्राम गेहूं का आटा + 200 ग्राम सोया आटा + 100 ग्राम बेसन मिला लें। इसे हल्के गुनगुने पानी से गूंथें—रोटियां बहुत नरम बनेंगी।" }
+  },
+  {
+    en: { q: "Can I swap Lunch and Dinner options?", a: "Yes, completely! Any Lunch meal can be eaten for Dinner and vice versa, as long as you pick 1 Breakfast, 1 Lunch, 2 different Evening Snacks, and 1 Dinner per day." },
+    hi: { q: "क्या मैं लंच और डिनर के विकल्प आपस में बदल सकती हूँ?", a: "बिल्कुल! आप लंच का कोई भी विकल्प डिनर में और डिनर का लंच में खा सकती हैं। बस पूरे दिन में 1 नाश्ता, 1 लंच, 2 अलग-अलग स्नैक्स और 1 डिनर चुनें।" }
+  }
+];
+
+const GROCERY_ITEMS = [
+  { id: "g1", en: "Nutrela Soya Chunks & Soya Granules", hi: "न्यूट्रेला सोया चंक्स और सोया चूरा" },
+  { id: "g2", en: "Halim Seeds (Aliv / Halo) for Calcium", hi: "हलीम (अलीव) के बीज (कैल्शियम के लिए)" },
+  { id: "g3", en: "Eggs (Tray of 30)", hi: "अंडे (30 की ट्रे)" },
+  { id: "g4", en: "Fresh Chicken Breast/Curry Cut & Rohu/Katla Fish", hi: "ताज़ा चिकन और फिश (रोहू/कतला)" },
+  { id: "g5", en: "Toned Milk & Fresh Curd (Dahi)", hi: "टोंड दूध और ताज़ा दही" },
+  { id: "g6", en: "Whole Wheat + Soya Flour + Besan (for High-Protein Atta)", hi: "गेहूं आटा + सोया आटा + बेसन (हाई-प्रोटीन आटे के लिए)" },
+  { id: "g7", en: "Moong / Toor / Masoor Dal & Kala Chana", hi: "मूंग / तुअर / मसूर दाल और काला चना" },
+  { id: "g8", en: "Makhana (Fox Nuts) & Raw Peanuts", hi: "मखाना और कच्ची मूंगफली" },
+  { id: "g9", en: "Drumsticks (Munga), Palak, Lauki, Methi & Kadu", hi: "मुनगा (सहजन), पालक, लौकी, मेथी और कद्दू" },
+  { id: "g10", en: "Chaat Masala, Roasted Jeera, Haldi & Lemon", hi: "चाट मसाला, भुना जीरा, हल्दी और नींबू" }
+];
+
+// ============================================================
+// 3. APP STATE & DAILY LOGIC
+// ============================================================
+function getTodayKey() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function getDefaultDayLog() {
+  return {
+    selectedMeals: [], // array of meal IDs
+    oil: 0,
+    water: 0
+  };
+}
+
+let appState = {
+  lang: "en",
+  largeText: false,
+  activeView: "meals",
+  activeSlot: "breakfast",
+  activeFilter: "all",
+  groceryChecked: {},
+  days: {} // keyed by YYYY-MM-DD
+};
+
+function getTodayLog() {
+  const key = getTodayKey();
+  if (!appState.days[key]) {
+    appState.days[key] = getDefaultDayLog();
+  }
+  return appState.days[key];
+}
+
+// ============================================================
+// 4. UI RENDERING FUNCTIONS
+// ============================================================
+function setLang(lang) {
+  appState.lang = lang;
+  document.getElementById("btn-en").classList.toggle("active", lang === "en");
+  document.getElementById("btn-hi").classList.toggle("active", lang === "hi");
+  persistState(appState);
+  renderAll();
+}
+
+function toggleFontSize() {
+  appState.largeText = !appState.largeText;
+  document.body.classList.toggle("large-text", appState.largeText);
+  document.getElementById("btn-font").classList.toggle("active", appState.largeText);
+  persistState(appState);
+}
+
+function switchView(view) {
+  appState.activeView = view;
+  document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
+  document.getElementById("view-" + view).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.view === view);
+  });
+  // Show tracker card on Meals & History views
+  document.getElementById("tracker-card").style.display =
+    (view === "meals" || view === "history") ? "block" : "none";
+  persistState(appState);
+  if (view === "history") renderHistory();
+}
+
+function selectSlot(slot) {
+  appState.activeSlot = slot;
+  document.querySelectorAll(".slot-tab").forEach(t => {
+    t.classList.toggle("active", t.dataset.slot === slot);
+  });
+  renderMeals();
+}
+
+function setFilter(filter) {
+  appState.activeFilter = filter;
+  document.querySelectorAll(".filter-chip").forEach(c => {
+    c.classList.toggle("active", c.dataset.filter === filter);
+  });
+  renderMeals();
+}
+
+function toggleMeal(mealId) {
+  const log = getTodayLog();
+  const meal = MEALS.find(m => m.id === mealId);
+  if (!meal) return;
+
+  const idx = log.selectedMeals.indexOf(mealId);
+  if (idx >= 0) {
+    log.selectedMeals.splice(idx, 1);
+  } else {
+    // Enforce slot rules gently: Breakfast/Lunch/Dinner = 1 slot (replace existing in same slot), Snacks = up to 2 different ones
+    if (meal.slot !== "snacks") {
+      log.selectedMeals = log.selectedMeals.filter(id => {
+        const m = MEALS.find(x => x.id === id);
+        return m && m.slot !== meal.slot;
+      });
+    } else {
+      const existingSnacks = log.selectedMeals.filter(id => {
+        const m = MEALS.find(x => x.id === id);
+        return m && m.slot === "snacks";
+      });
+      if (existingSnacks.length >= 2) {
+        // Remove oldest snack so she always has max 2 snacks
+        const oldestId = existingSnacks[0];
+        log.selectedMeals = log.selectedMeals.filter(id => id !== oldestId);
+      }
+    }
+    log.selectedMeals.push(mealId);
+  }
+  persistState(appState);
+  renderTracker();
+  renderMeals();
+}
+
+function changeCounter(type, delta) {
+  const log = getTodayLog();
+  if (type === "oil") {
+    log.oil = Math.max(0, Math.round((log.oil + delta) * 10) / 10);
+  } else if (type === "water") {
+    log.water = Math.max(0, log.water + delta);
+  }
+  persistState(appState);
+  renderTracker();
+}
+
+function resetToday() {
+  const isHi = appState.lang === "hi";
+  const msg = isHi
+    ? "क्या आप आज की थाली, तेल और पानी का हिसाब रीसेट करना चाहती हैं?"
+    : "Reset today's selected meals, oil, and water back to 0?";
+  if (confirm(msg)) {
+    appState.days[getTodayKey()] = getDefaultDayLog();
+    persistState(appState);
+    renderAll();
+  }
+}
+
+function shareProgress() {
+  const log = getTodayLog();
+  const isHi = appState.lang === "hi";
+  let totalP = 0, totalCal = 0;
+  const names = [];
+  log.selectedMeals.forEach(id => {
+    const m = MEALS.find(x => x.id === id);
+    if (m) {
+      totalP += m.p;
+      totalCal += m.kcal;
+      names.push(m[appState.lang].name);
+    }
+  });
+  const text = isHi
+    ? `🌿 आज की डाइट रिपोर्ट (${getTodayKey()}):\n• प्रोटीन: ${totalP}g / 100–115g\n• कैलोरी: ${totalCal} kcal / 1300–1400\n• तेल: ${log.oil} / 4 चम्मच\n• पानी: ${log.water} / 8 गिलास\n• आज का भोजन: ${names.length ? names.join(", ") : "अभी चुना नहीं गया"}`
+    : `🌿 Today's Diet Report (${getTodayKey()}):\n• Protein: ${totalP}g / 100–115g\n• Calories: ${totalCal} kcal / 1300–1400\n• Oil Used: ${log.oil} / 4 tsp\n• Water: ${log.water} / 8 glasses\n• Meals: ${names.length ? names.join(", ") : "None selected yet"}`;
+
+  if (window.AndroidNativeStorage && typeof window.AndroidNativeStorage.shareText === "function") {
+    window.AndroidNativeStorage.shareText(text);
+  } else if (navigator.share) {
+    navigator.share({ text }).catch(() => {});
+  } else {
+    alert(text);
+  }
+}
+
+function openInfoModal(mealId) {
+  const meal = MEALS.find(m => m.id === mealId);
+  if (!meal) return;
+  const isHi = appState.lang === "hi";
+  const content = meal[appState.lang];
+
+  const badgeMap = {
+    veg: isHi ? "🟢 शुद्ध शाकाहारी" : "🟢 Pure Veg",
+    egg: isHi ? "🟡 अंडा" : "🟡 Egg",
+    nonveg: isHi ? "🔴 चिकन / फिश" : "🔴 Chicken / Fish"
+  };
+
+  document.getElementById("modal-badge").innerHTML =
+    `<span class="diet-badge badge-${meal.type}">${badgeMap[meal.type]}</span> ` +
+    `<span class="m-pill prot">${meal.p}g P</span> <span class="m-pill">${meal.kcal} kcal</span>`;
+  document.getElementById("modal-title").textContent = content.name;
+  document.getElementById("modal-desc").textContent = content.desc;
+  document.getElementById("modal-tip").innerHTML =
+    `<strong>${isHi ? "💡 बनाने का स्मार्ट तरीका:" : "💡 Kitchen & Health Tip:"}</strong><br>${content.tip}`;
+  document.getElementById("modal-caution").innerHTML =
+    `<strong>${isHi ? "⚠️ विशेष सावधानी (Caution):" : "⚠️ Important Caution:"}</strong><br>${content.caution}`;
+
+  document.getElementById("info-modal").classList.add("open");
+}
+
+function closeModal(e) {
+  if (!e || e.target.id === "info-modal") {
+    document.getElementById("info-modal").classList.remove("open");
+  }
+}
+
+function toggleGrocery(itemId) {
+  appState.groceryChecked[itemId] = !appState.groceryChecked[itemId];
+  persistState(appState);
+  renderGrocery();
+}
+
+function renderTracker() {
+  const log = getTodayLog();
+  const isHi = appState.lang === "hi";
+  const todayStr = new Date().toLocaleDateString(isHi ? "hi-IN" : "en-IN", {
+    weekday: "short", day: "numeric", month: "short"
+  });
+  document.getElementById("today-date-label").textContent =
+    (isHi ? "📅 आज: " : "📅 Today: ") + todayStr;
+
+  let totalP = 0, totalCal = 0;
+  log.selectedMeals.forEach(id => {
+    const m = MEALS.find(x => x.id === id);
+    if (m) {
+      totalP += m.p;
+      totalCal += m.kcal;
+    }
+  });
+
+  document.getElementById("val-prot").textContent = totalP;
+  document.getElementById("val-cal").textContent = totalCal;
+  document.getElementById("bar-prot").style.width = Math.min(100, Math.round((totalP / 105) * 100)) + "%";
+  document.getElementById("bar-cal").style.width = Math.min(100, Math.round((totalCal / 1400) * 100)) + "%";
+
+  const protBox = document.getElementById("prot-box");
+  protBox.classList.toggle("goal-hit", totalP >= 100);
+
+  const calBox = document.getElementById("cal-box");
+  calBox.classList.toggle("over-limit", totalCal > 1420);
+
+  document.getElementById("val-oil").textContent = log.oil;
+  document.getElementById("val-water").textContent = log.water;
+
+  const oilWarn = log.oil > 4;
+  document.getElementById("oil-pill").classList.toggle("warn", oilWarn);
+  const warnBanner = document.getElementById("oil-warn");
+  warnBanner.classList.toggle("show", oilWarn);
+  warnBanner.textContent = isHi
+    ? "⚠️ सावधानी: रोज़ाना 3–4 चम्मच तेल की सीमा पार हो गई है! आज और तेल या घी न डालें।"
+    : "⚠️ Caution: Daily 3–4 tsp oil limit exceeded! Avoid adding any extra oil or ghee today.";
+
+  const chipsEl = document.getElementById("plate-chips");
+  if (log.selectedMeals.length === 0) {
+    chipsEl.innerHTML = `<span style="font-size:0.78rem;color:#7A837E;">${isHi ? "अभी कोई भोजन नहीं चुना गया" : "No meals added yet"}</span>`;
+  } else {
+    chipsEl.innerHTML = log.selectedMeals.map(id => {
+      const m = MEALS.find(x => x.id === id);
+      if (!m) return "";
+      return `<span class="plate-chip" onclick="toggleMeal('${m.id}')">${m[appState.lang].name} (${m.p}g P) ✕</span>`;
+    }).join("");
+  }
+}
+
+function renderMeals() {
+  const isHi = appState.lang === "hi";
+  const log = getTodayLog();
+
+  const banners = {
+    breakfast: isHi ? "🌅 नाश्ता (कोई 1 चुनें) • लक्ष्य: ~250–300 kcal | 20–25g प्रोटीन" : "🌅 Breakfast (Pick ONE daily) • Aim: ~250–300 kcal | 20–25g Protein",
+    lunch: isHi ? "🍲 दोपहर का भोजन (कोई 1 चुनें) • लक्ष्य: ~350–420 kcal | 35–40g प्रोटीन" : "🍲 Lunch (Pick ONE daily) • Aim: ~350–420 kcal | 35–40g Protein",
+    snacks: isHi ? "☕ शाम के स्नैक्स (कोई 2 अलग-अलग चुनें) • प्रति स्नैक: ~100–150 kcal | 10–15g प्रोटीन" : "☕ Evening Snacks (Pick TWO different ones daily) • Per snack: ~100–150 kcal",
+    dinner: isHi ? "🌙 रात का भोजन (कोई 1 चुनें) • लक्ष्य: ~300–360 kcal | 30–35g प्रोटीन" : "🌙 Dinner (Pick ONE daily) • Aim: ~300–360 kcal | 30–35g Protein"
+  };
+  document.getElementById("slot-banner").textContent = banners[appState.activeSlot];
+
+  const filtered = MEALS.filter(m => {
+    if (m.slot !== appState.activeSlot) return false;
+    if (appState.activeFilter === "all") return true;
+    if (appState.activeFilter === "quick") return m.quick;
+    return m.type === appState.activeFilter;
+  });
+
+  const badgeText = {
+    veg: isHi ? "🟢 शुद्ध शाकाहारी" : "🟢 Pure Veg",
+    egg: isHi ? "🟡 अंडा" : "🟡 Egg",
+    nonveg: isHi ? "🔴 चिकन / फिश" : "🔴 Chicken/Fish"
+  };
+
+  const listEl = document.getElementById("meals-list");
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="section-card"><p>${isHi ? "इस फ़िल्टर में कोई विकल्प नहीं है। 'सभी' चुनें।" : "No items under this filter. Tap 'All'."}</p></div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(m => {
+    const isSelected = log.selectedMeals.includes(m.id);
+    const t = m[appState.lang];
+    return `
+      <div class="meal-card ${isSelected ? "selected" : ""}">
+        <div class="meal-top">
+          <div>
+            <span class="diet-badge badge-${m.type}">${badgeText[m.type]}</span>
+            ${m.quick ? `<span class="diet-badge badge-quick">${isHi ? "⚡ झटपट" : "⚡ Quick"}</span>` : ""}
+            <h3 class="meal-title">${t.name}</h3>
+          </div>
+        </div>
+        <p class="meal-desc">${t.desc}</p>
+        <div class="macro-pills">
+          <span class="m-pill prot">💪 ${m.p}g ${isHi ? "प्रोटीन" : "Protein"}</span>
+          <span class="m-pill">🔥 ${m.kcal} kcal</span>
+          <span class="m-pill">F: ${m.f}g</span>
+          <span class="m-pill">C: ${m.c}g</span>
+        </div>
+        <div class="meal-actions">
+          <button class="btn-select" onclick="toggleMeal('${m.id}')">
+            ${isSelected
+              ? (isHi ? "✓ आज की थाली में जुड़ा है" : "✓ Added to Today's Plate")
+              : (isHi ? "+ आज के लिए चुनें" : "+ Select for Today")}
+          </button>
+          <button class="btn-info" onclick="openInfoModal('${m.id}')">
+            ${isHi ? "ℹ️ टिप्स व सावधानी" : "ℹ️ Tips & Caution"}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderRules() {
+  const isHi = appState.lang === "hi";
+  document.getElementById("rules-container").innerHTML = RULES_DATA.map(r => {
+    const t = r[appState.lang];
+    return `
+      <div class="section-card">
+        <h3>${t.title}</h3>
+        <p style="white-space:pre-line;">${t.body}</p>
+        <div class="warn-callout">${t.warn}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderFAQ() {
+  const isHi = appState.lang === "hi";
+  const q = (document.getElementById("faq-search").value || "").toLowerCase().trim();
+  const items = FAQ_DATA.filter(item => {
+    if (!q) return true;
+    return item.en.q.toLowerCase().includes(q) ||
+           item.en.a.toLowerCase().includes(q) ||
+           item.hi.q.toLowerCase().includes(q) ||
+           item.hi.a.toLowerCase().includes(q);
+  });
+
+  document.getElementById("faq-container").innerHTML = items.map((item, idx) => {
+    const t = item[appState.lang];
+    return `
+      <div class="faq-item" id="faq-${idx}">
+        <button class="faq-q" onclick="document.getElementById('faq-${idx}').classList.toggle('open')">
+          <span>${t.q}</span>
+          <span>▼</span>
+        </button>
+        <div class="faq-a">${t.a}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderGrocery() {
+  const lang = appState.lang;
+  document.getElementById("grocery-list").innerHTML = GROCERY_ITEMS.map(item => {
+    const checked = !!appState.groceryChecked[item.id];
+    return `
+      <label class="check-row ${checked ? "done" : ""}">
+        <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleGrocery('${item.id}')" />
+        <span>${item[lang]}</span>
+      </label>
+    `;
+  }).join("");
+}
+
+function renderHistory() {
+  const isHi = appState.lang === "hi";
+  const keys = Object.keys(appState.days).sort().reverse();
+  const listEl = document.getElementById("history-list");
+
+  if (keys.length === 0) {
+    listEl.innerHTML = `<p>${isHi ? "अभी कोई रिकॉर्ड नहीं है।" : "No saved history yet."}</p>`;
+    return;
+  }
+
+  listEl.innerHTML = keys.map(dateKey => {
+    const log = appState.days[dateKey];
+    let p = 0, cal = 0;
+    const mealNames = [];
+    (log.selectedMeals || []).forEach(id => {
+      const m = MEALS.find(x => x.id === id);
+      if (m) {
+        p += m.p;
+        cal += m.kcal;
+        mealNames.push(m[appState.lang].name);
+      }
+    });
+    return `
+      <div style="padding:10px 0;border-bottom:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:0.92rem;">
+          <span>📅 ${dateKey} ${dateKey === getTodayKey() ? (isHi ? "(आज)" : "(Today)") : ""}</span>
+          <span style="color:var(--primary-dark);">💪 ${p}g P • 🔥 ${cal} kcal</span>
+        </div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:3px;">
+          🥄 ${isHi ? "तेल" : "Oil"}: ${log.oil || 0} tsp • 💧 ${isHi ? "पानी" : "Water"}: ${log.water || 0} ${isHi ? "गिलास" : "glasses"}
+        </div>
+        <div style="font-size:0.8rem;color:#363E39;margin-top:3px;">
+          ${mealNames.length ? mealNames.join(" • ") : (isHi ? "कोई भोजन दर्ज नहीं" : "No meals logged")}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function updateStaticLabels() {
+  const isHi = appState.lang === "hi";
+  document.getElementById("ui-app-title").textContent = isHi ? "देसी प्रोटीन किचन" : "Desi Protein Kitchen";
+  document.getElementById("ui-app-sub").textContent = isHi ? "लक्ष्य: 100–115g प्रोटीन • हड्डियों की मजबूती" : "Target: 100–115g Protein • Bone Health";
+  document.getElementById("save-status").textContent = isHi ? "✓ फ़ोन में सेव" : "✓ Saved";
+  document.getElementById("btn-share").textContent = isHi ? "📤 भेजें" : "📤 Share";
+  document.getElementById("btn-reset").textContent = isHi ? "↺ रीसेट" : "↺ Reset";
+
+  document.getElementById("lbl-prot").textContent = isHi ? "प्रोटीन लक्ष्य (100–115g)" : "Protein Goal (100–115g)";
+  document.getElementById("lbl-cal").textContent = isHi ? "कैलोरी (1300–1400)" : "Calories (1300–1400)";
+  document.getElementById("lbl-oil").textContent = isHi ? "🥄 आज का तेल" : "🥄 Oil Today";
+  document.getElementById("lbl-water").textContent = isHi ? "💧 पानी" : "💧 Water";
+  document.getElementById("lbl-plate").textContent = isHi ? "आज की चुनी हुई थाली (हटाने के लिए टैप करें):" : "Today's Selected Plate (Tap chip to remove):";
+
+  document.getElementById("tab-bf").textContent = isHi ? "🌅 नाश्ता" : "🌅 Breakfast";
+  document.getElementById("sub-bf").textContent = isHi ? "1 चुनें" : "Pick 1";
+  document.getElementById("tab-lu").textContent = isHi ? "🍲 लंच" : "🍲 Lunch";
+  document.getElementById("sub-lu").textContent = isHi ? "1 चुनें" : "Pick 1";
+  document.getElementById("tab-sn").textContent = isHi ? "☕ स्नैक्स" : "☕ Snacks";
+  document.getElementById("sub-sn").textContent = isHi ? "2 चुनें" : "Pick 2";
+  document.getElementById("tab-di").textContent = isHi ? "🌙 डिनर" : "🌙 Dinner";
+  document.getElementById("sub-di").textContent = isHi ? "1 चुनें" : "Pick 1";
+
+  document.getElementById("flt-all").textContent = isHi ? "सभी (10)" : "All (10)";
+  document.getElementById("flt-veg").textContent = isHi ? "🟢 शाकाहारी" : "🟢 Pure Veg";
+  document.getElementById("flt-egg").textContent = isHi ? "🟡 अंडा" : "🟡 Egg";
+  document.getElementById("flt-nonveg").textContent = isHi ? "🔴 चिकन/फिश" : "🔴 Chicken/Fish";
+  document.getElementById("flt-quick").textContent = isHi ? "⚡ झटपट" : "⚡ Quick / Leftover";
+
+  document.getElementById("faq-search").placeholder = isHi
+    ? "सवाल खोजें (जैसे: हलीम, सोया, रोटी, चाय)..."
+    : "Search question (e.g., halim, soya, roti, chai)...";
+
+  document.getElementById("groc-title").textContent = isHi ? "🛒 साप्ताहिक किचन सामान सूची" : "🛒 Weekly Kitchen Essentials";
+  document.getElementById("groc-sub").textContent = isHi
+    ? "जो सामान घर में आ गया है उस पर टिक लगाएं। यह फ़ोन में अपने आप सेव रहता है।"
+    : "Tap items as you stock your kitchen. Saved automatically on your phone.";
+
+  document.getElementById("hist-title").textContent = isHi ? "📅 पिछले दिनों का सेव रिकॉर्ड" : "📅 Saved Daily History";
+  document.getElementById("hist-sub").textContent = isHi
+    ? "आपका रोज़ाना प्रोटीन, कैलोरी, तेल और पानी का हिसाब फ़ोन में सुरक्षित रहता है।"
+    : "Your daily protein, calorie, oil, and water log is automatically saved on your phone.";
+
+  document.getElementById("nav-meals").textContent = isHi ? "भोजन" : "Meals";
+  document.getElementById("nav-rules").textContent = isHi ? "नियम" : "Rules";
+  document.getElementById("nav-faq").textContent = isHi ? "सवाल-जवाब" : "Q&A";
+  document.getElementById("nav-grocery").textContent = isHi ? "राशन" : "Kitchen";
+  document.getElementById("nav-history").textContent = isHi ? "रिकॉर्ड" : "History";
+}
+
+function renderAll() {
+  updateStaticLabels();
+  renderTracker();
+  renderMeals();
+  renderRules();
+  renderFAQ();
+  renderGrocery();
+  renderHistory();
+}
+
+// ============================================================
+// 5. BOOTSTRAP ON LOAD
+// ============================================================
+(async function initApp() {
+  const saved = await loadPersistedState();
+  if (saved && typeof saved === "object") {
+    appState = { ...appState, ...saved };
+    if (!appState.days) appState.days = {};
+    if (!appState.groceryChecked) appState.groceryChecked = {};
+  }
+  // Ensure today's log exists
+  getTodayLog();
+  // Persist immediately so initial state is committed
+  persistState(appState);
+
+  if (appState.largeText) {
+    document.body.classList.add("large-text");
+    document.getElementById("btn-font").classList.add("active");
+  }
+  document.getElementById("btn-en").classList.toggle("active", appState.lang === "en");
+  document.getElementById("btn-hi").classList.toggle("active", appState.lang === "hi");
+
+  switchView(appState.activeView || "meals");
+  selectSlot(appState.activeSlot || "breakfast");
+  setFilter(appState.activeFilter || "all");
+  renderAll();
+})();
+</script>
+</body>
+</html>
